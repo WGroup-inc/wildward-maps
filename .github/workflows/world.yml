@@ -96,3 +96,7 @@ jobs:
         run: |
           python3 world/manifest.py plan.json "${{ needs.plan.outputs.tag }}" world.json
           gh release upload "${{ needs.plan.outputs.tag }}" world.json --clobber
+          # The app reads the fixed URL releases/download/world/world.json: point it at this build.
+          gh release view world >/dev/null 2>&1 || gh release create world --latest=false --title "World map (current)" \
+            --notes "world.json here always points at the newest world-YYYYMMDD release. The app reads this file."
+          gh release upload world world.json --clobber

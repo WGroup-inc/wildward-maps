@@ -6,7 +6,8 @@ Offline vector maps downloaded by the Wildward app.
 - **world-YYYYMMDD** releases: the whole world, cut from a [Protomaps](https://protomaps.com) basemap build
   (PMTiles, Protomaps schema, zoom 0-15) into pieces under 2 GB. `world.json` lists the pieces by
   tile `z/x/y`; the app finds the piece that holds a position and downloads only the area around it
-  with HTTP range requests.
+  with HTTP range requests. The app reads the fixed URL `releases/download/world/world.json`,
+  which each run repoints at the newest build.
 
 ## Building a world release
 
